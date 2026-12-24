@@ -1,0 +1,26 @@
+! Generated Dual-Stack CE Provisioning Snippet (Sanitized)
+! Site: {{ site.name }} | VRF: {{ site.vrf }}
+!
+interface {{ site.interface }}
+ description DUALSTACK:{{ site.vrf }}:PEER_AS{{ site.asn_peer }}
+ ip vrf forwarding {{ site.vrf }}
+ ip address {{ site.ipv4_local }}
+ ipv6 address {{ site.ipv6_local }}
+ no shutdown
+!
+router bgp {{ site.asn_local }}
+ address-family ipv4 vrf {{ site.vrf }}
+  neighbor {{ site.ipv4_peer }} remote-as {{ site.asn_peer }}
+  neighbor {{ site.ipv4_peer }} activate
+{% for pfx in site.prefixes_v4 %}
+  network {{ pfx }}
+{% endfor %}
+ exit-address-family
+ !
+ address-family ipv6 vrf {{ site.vrf }}
+  neighbor {{ site.ipv6_peer }} remote-as {{ site.asn_peer }}
+  neighbor {{ site.ipv6_peer }} activate
+{% for pfx in site.prefixes_v6 %}
+  network {{ pfx }}
+{% endfor %}
+ exit-address-family

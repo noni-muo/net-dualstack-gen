@@ -1,0 +1,16 @@
+sites:
+  - name: site-alpha-ce1
+    vendor: generic_cli
+    vrf: CUST_ALPHA
+    asn_local: 65001
+    asn_peer: 65101
+    interface: GigabitEthernet0/0/1
+    ipv4_local: 192.0.2.1/30
+    ipv4_peer: 192.0.2.2
+    ipv6_local: 2001:db8:100::1/127
+    ipv6_peer: 2001:db8:100::2
+    prefixes_v4:
+      - 198.51.100.0/24
+    prefixes_v6:
+      - 2001:db8:1000::/48
+
